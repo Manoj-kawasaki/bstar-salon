@@ -210,10 +210,10 @@ export default function Header() {
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="flex items-center gap-2 xl:hidden shrink-0">
             <Link
               href="/book"
-              className="lg:hidden whitespace-nowrap bg-[#202020] text-[#F8F5F0] text-[10px] font-semibold uppercase tracking-[0.16em] px-4 py-2 rounded-full"
+              className="hidden sm:inline-flex lg:hidden whitespace-nowrap bg-[#202020] text-[#F8F5F0] text-[10px] font-semibold uppercase tracking-[0.16em] px-4 py-2 rounded-full"
             >
               Book
             </Link>
@@ -221,7 +221,7 @@ export default function Header() {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="p-2.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-[#E9E1D7] bg-white text-[#202020] hover:text-[#8E6D3B] transition-colors cursor-pointer"
+              className="p-2.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-[#E9E1D7] bg-white text-[#202020] hover:text-[#8E6D3B] transition-colors cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
