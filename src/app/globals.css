@@ -91,8 +91,9 @@
   h3,
   h4,
   .font-serif {
-    font-family: var(--font-cormorant), Georgia, serif;
-    font-feature-settings: "liga" 1, "dlig" 1;
+    font-family: var(--font-serif);
+    font-feature-settings: "liga" 0, "dlig" 0;
+    font-variant-ligatures: none;
     letter-spacing: -0.015em;
   }
 }
