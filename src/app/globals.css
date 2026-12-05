@@ -55,9 +55,9 @@
   --color-chocolate-muted: #3A3632;
   --color-brown: #4E4942;
 
-  --font-sans: var(--font-jakarta);
-  --font-serif: var(--font-cormorant);
-  --font-display: var(--font-jakarta);
+  --font-sans: "Plus Jakarta Sans", var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", var(--font-cormorant), Georgia, serif;
+  --font-display: "Plus Jakarta Sans", var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
