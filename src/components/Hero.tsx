@@ -1,146 +1,200 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Calendar, Compass, Phone, Star, MapPin, Clock, MessageCircle } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { siteConfig } from "@/config/site";
-import { ArrowUpRight } from "lucide-react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-hero-motion]",
+          { y: 18 },
+          {
+            y: 0,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
+
+        gsap.fromTo(
+          "[data-hero-image]",
+          { scale: 1.04 },
+          {
+            scale: 1,
+            duration: 1.05,
+            ease: "power2.out",
+            clearProps: "transform",
+          }
+        );
+
+        // Subtle desktop-only scroll parallax on hero frame
+        mm.add("(min-width: 1024px)", () => {
+          gsap.to("[data-hero-frame]", {
+            y: -18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          });
+        });
+      });
+    },
+    { scope: heroRef }
+  );
+
   return (
-    <section className="relative w-full h-[100svh] min-h-[640px] max-h-[1100px] flex flex-col justify-between items-center overflow-hidden bg-[#1C110C]">
-      {/* Background Image: Editorial 3-model hair couture showcase with keyword-rich alt text */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/bstar-hero-crop1.jpg"
-          alt="Best salon in TC Palya - B-Star Unisex Salon dual-tone ash silver and copper foilayage hair coloring"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover object-[50%_20%] sm:object-center brightness-[1.08] contrast-[1.02]"
-        />
-        {/* Soft editorial vignette overlays */}
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#1C110C]/70 via-[#1C110C]/25 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-[68%] sm:h-[56%] bg-gradient-to-t from-[#1C110C]/90 via-[#1C110C]/60 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-radial-[circle_at_center,_transparent_40%,_rgba(28,17,12,0.28)_100%] pointer-events-none" />
-      </div>
+    <section
+      ref={heroRef}
+      className="relative bg-[#F8F5F0] text-[#202020] pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-[#E9E1D7]"
+    >
+      {/* Soft Warm Ivory Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 w-[480px] h-[480px] rounded-full bg-[#C5A46D]/12 blur-[110px]"
+      />
 
-      {/* Top Brand Kicker with Editorial Gold Hairlines */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 pt-24 sm:pt-32 flex justify-center animate-in fade-in duration-700">
-        <div className="inline-flex items-center gap-3 sm:gap-5 px-4 py-1">
-          <span className="h-px w-8 sm:w-16 bg-gradient-to-r from-transparent via-[#C5A059] to-[#C5A059]" />
-          <span className="font-display font-bold tracking-[0.25em] sm:tracking-[0.40em] uppercase text-[#C5A059] text-[10.5px] sm:text-[13px] drop-shadow-md whitespace-nowrap">
-            EST. 2007 • NO. 140, STYLO PLAZA, TC PALYA MAIN ROAD, BENGALURU
-          </span>
-          <span className="h-px w-8 sm:w-16 bg-gradient-to-l from-transparent via-[#C5A059] to-[#C5A059]" />
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Editorial Copy */}
+          <div className="lg:col-span-7 space-y-7">
+            <div
+              data-hero-motion
+              className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#E9E1D7] bg-white px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[#8E6D3B] font-semibold shadow-sm"
+            >
+              <span>B★STAR Unisex Salon</span>
+              <span className="text-[#C5A46D]">•</span>
+              <span>Stylo Plaza, Battarahalli, Bengaluru</span>
+            </div>
+
+            <h1
+              data-hero-motion
+              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.04] tracking-tight text-[#202020]"
+            >
+              Your Style. Your Confidence. Your B
+              <span className="text-[#8E6D3B]">★</span>STAR.
+            </h1>
+
+            <p
+              data-hero-motion
+              className="text-base sm:text-xl text-[#55514B] max-w-2xl leading-relaxed font-normal"
+            >
+              Discover personalised hair, skin and beauty services designed to bring out your best.
+            </p>
+
+            {/* Primary Required CTAs */}
+            <div
+              data-hero-motion
+              className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-2"
+            >
+              <Link
+                href="/book"
+                className="luxury-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#202020] hover:bg-[#33302B] text-[#F8F5F0] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] shadow-sm hover:shadow-md"
+              >
+                <Calendar className="w-4 h-4 text-[#C5A46D]" />
+                <span>Book Appointment</span>
+              </Link>
+
+              <Link
+                href="/services"
+                className="luxury-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#C5A46D] hover:bg-[#B89458] text-[#202020] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] shadow-sm hover:shadow-md"
+              >
+                <Compass className="w-4 h-4" />
+                <span>Explore Services</span>
+              </Link>
+
+              <a
+                href={`tel:${siteConfig.phoneRaw}`}
+                className="luxury-btn inline-flex items-center justify-center gap-2.5 rounded-full border border-[#E9E1D7] bg-white hover:border-[#C5A46D] text-[#202020] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] shadow-sm hover:shadow-md"
+              >
+                <Phone className="w-4 h-4 text-[#8E6D3B]" />
+                <span>Call Salon</span>
+              </a>
+            </div>
+
+            {/* Direct WhatsApp Sub-Link & Verified Facts */}
+            <div
+              data-hero-motion
+              className="pt-5 border-t border-[#E9E1D7] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#55514B]"
+            >
+              <a
+                href={siteConfig.googleReviewStats.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-[#202020] transition-colors"
+              >
+                <Star className="w-4 h-4 text-[#C5A46D] shrink-0" fill="#C5A46D" />
+                <span>
+                  <strong className="text-[#202020]">
+                    {siteConfig.googleReviewStats.rating}★
+                  </strong>{" "}
+                  ({siteConfig.googleReviewStats.reviewCount} Google Reviews)
+                </span>
+              </a>
+
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#8E6D3B] shrink-0" />
+                <span>Mon–Sun: 9:00 AM – 9:00 PM</span>
+              </div>
+
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 font-semibold text-[#8E6D3B] hover:underline"
+              >
+                <MessageCircle className="w-4 h-4 text-[#8E6D3B] shrink-0" />
+                <span>WhatsApp +91 99029 49549</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Primary Salon Photograph — New Clean B★STAR Hero Visual */}
+          <div className="lg:col-span-5" data-hero-frame>
+            <figure className="luxury-card relative rounded-3xl border border-[#E9E1D7] bg-white p-3 shadow-md">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3.6] w-full overflow-hidden rounded-2xl">
+                <Image
+                  src="/images/salon/hero-bstar-salon.jpg"
+                  alt="B★STAR Unisex Salon — Personalised Hair, Skin & Beauty Care at Stylo Plaza, Battarahalli, Bengaluru"
+                  fill
+                  priority
+                  quality={95}
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  data-hero-image
+                  className="object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#202020]/90 via-[#202020]/45 to-transparent p-5">
+                  <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#DFC69B] font-semibold">
+                    <MapPin className="w-3.5 h-3.5 text-[#C5A46D]" />
+                    <span>B★STAR Unisex Salon • Stylo Plaza</span>
+                  </div>
+                  <p className="text-xs text-[#F8F5F0]/90 mt-1">
+                    Above Krishna Sagar Hotel, next to Kanti Sweets, Anandapura Bus Stop, TC Palya Main Road
+                  </p>
+                </div>
+              </div>
+            </figure>
+          </div>
         </div>
-      </div>
-
-      {/* Lower Editorial Stage: Sits gracefully below models' eye levels */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-6 pb-12 sm:pb-16 flex flex-col items-center text-center mt-auto animate-in fade-in slide-in-from-bottom-6 duration-1000">
-        {/* Semantic H1 with High-Intent Local Keywords & Editorial Sub-lines */}
-        <div className="flex flex-col items-center text-center">
-          <span className="font-display font-medium text-[10.5px] sm:text-xs uppercase tracking-[0.24em] sm:tracking-[0.30em] text-[#C5A059] mb-2 sm:mb-2.5 drop-shadow-sm">
-            #1 Rated Unisex Hair, Skin &amp; Bridal Salon in TC Palya Main Rd
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[68px] text-[#FAF3E3] font-light leading-[1.12] tracking-tight drop-shadow-2xl max-w-3xl block">
-            The <span className="font-normal italic text-[#C5A059] drop-shadow-lg">Best Unisex Salon</span> in TC Palya for <span className="font-normal italic text-[#C5A059] drop-shadow-lg">Bespoke Luxury</span> Hair, Skin &amp; Bridal Artistry
-          </h1>
-        </div>
-
-        {/* High-Intent Local SEO Description */}
-        <p className="font-sans text-xs sm:text-sm md:text-[15px] text-[#F5EDD6]/90 font-light leading-relaxed max-w-2xl mx-auto mt-3.5 sm:mt-4 drop-shadow-md">
-          Since 2007, <strong>B★Star Unisex Salon</strong> has been trusted as the <strong>best salon in TC Palya Main Road, Battarahalli, Bengaluru</strong>. Rated <strong>4.4★ across 350+ client reviews</strong>, our master stylists and aestheticians combine dermatologist-tested, ethically sourced formulations with precision craftsmanship—delivering East Bengaluru&apos;s finest balayage, keratin smoothing, clinical HydraFacials, O3+ facials, nail extensions, and bridal couture.
-        </p>
-
-        {/* High-Intent Internal Service Anchor Links (PageRank & Semantic Relevancy Boost) */}
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-3 sm:mt-3.5 text-[11px] sm:text-xs font-sans text-[#F5EDD6]/70">
-          <Link
-            href="/services/hair"
-            className="hover:text-[#C5A059] transition-colors underline-offset-4 hover:underline"
-          >
-            Haircut &amp; Balayage
-          </Link>
-          <span className="text-[#C5A059]/40 select-none">·</span>
-          <Link
-            href="/services/hair"
-            className="hover:text-[#C5A059] transition-colors underline-offset-4 hover:underline"
-          >
-            Keratin &amp; Botox
-          </Link>
-          <span className="text-[#C5A059]/40 select-none">·</span>
-          <Link
-            href="/services/skin"
-            className="hover:text-[#C5A059] transition-colors underline-offset-4 hover:underline"
-          >
-            HydraFacials
-          </Link>
-          <span className="text-[#C5A059]/40 select-none">·</span>
-          <Link
-            href="/services/grooming"
-            className="hover:text-[#C5A059] transition-colors underline-offset-4 hover:underline"
-          >
-            Men&apos;s Styling (₹200)
-          </Link>
-          <span className="text-[#C5A059]/40 select-none">·</span>
-          <Link
-            href="/services/bridal"
-            className="hover:text-[#C5A059] transition-colors underline-offset-4 hover:underline"
-          >
-            Bridal Makeup (₹6,000)
-          </Link>
-        </div>
-
-        {/* High-Cachet CTAs with Crawlable Internal /book Links */}
-        <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 mt-6 sm:mt-7 w-full sm:w-auto">
-          <a
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#C5A059] hover:bg-[#D4B97A] text-[#1C110C] font-sans font-bold text-xs uppercase tracking-[0.25em] shadow-[0_12px_30px_rgba(197,160,89,0.25)] hover:shadow-[0_16px_36px_rgba(197,160,89,0.4)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
-          >
-            <span>WhatsApp: 099029 49549</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#1C110C]" />
-          </a>
-
-          <a
-            href="tel:+919902949549"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 border border-[#F5EDD6]/20 hover:border-[#C5A059] text-[#F5EDD6] hover:text-[#C5A059] font-sans text-xs uppercase tracking-[0.2em] backdrop-blur-sm transition-all duration-300"
-          >
-            <span>Call 099029 49549</span>
-          </a>
-        </div>
-
-        {/* Crawlable Local Trust Meta Line with Internal Links */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-5 text-[11px] sm:text-xs text-[#F5EDD6]/65 font-sans tracking-wider">
-          <Link
-            href="/reviews"
-            className="text-[#C5A059] font-semibold hover:underline underline-offset-4 transition-colors"
-          >
-            ★ 4.4 Google Rating
-          </Link>
-          <span>·</span>
-          <Link
-            href="/reviews"
-            className="hover:text-[#FAF3E3] transition-colors underline-offset-4 hover:underline"
-          >
-            350+ Google Reviews
-          </Link>
-          <span className="hidden sm:inline">·</span>
-          <Link
-            href="/contact"
-            className="hidden sm:inline hover:text-[#C5A059] transition-colors underline-offset-4 hover:underline"
-          >
-            Stylo Plaza, Battarahalli
-          </Link>
-          <span>·</span>
-          <span>Daily 9:00 AM–9:00 PM</span>
-        </div>
-      </div>
-
-      {/* Subtle Scroll Indicator */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[#F5EDD6]/35 pointer-events-none hidden md:flex">
-        <span className="text-[8.5px] font-sans uppercase tracking-[0.3em]">Scroll</span>
-        <div className="w-[1px] h-5 bg-gradient-to-b from-[#F5EDD6]/35 to-transparent" />
       </div>
     </section>
   );

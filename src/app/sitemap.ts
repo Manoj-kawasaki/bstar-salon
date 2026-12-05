@@ -1,38 +1,34 @@
-import { MetadataRoute } from 'next';
-import { siteConfig } from '@/config/site';
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
+  const now = new Date();
 
-  const routes = [
-    '',
-    '/salons/tc-palya',
-    '/salons/battarahalli',
-    '/about',
-    '/services',
-    '/gallery',
-    '/reviews',
-    '/contact',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority:
-      route === ''
-        ? 1.0
-        : route === '/salons/tc-palya' || route === '/salons/battarahalli'
-        ? 0.95
-        : route === '/services'
-        ? 0.9
-        : 0.8,
+  const coreRoutes: { path: string; priority: number }[] = [
+    { path: "", priority: 1.0 },
+    { path: "/services-and-prices", priority: 0.95 },
+    { path: "/services", priority: 0.95 },
+    { path: "/book", priority: 0.95 },
+    { path: "/services/hair", priority: 0.9 },
+    { path: "/services/skin", priority: 0.9 },
+    { path: "/services/makeup", priority: 0.9 },
+    { path: "/services/grooming", priority: 0.9 },
+    { path: "/services/nails", priority: 0.9 },
+    { path: "/services/bridal", priority: 0.9 },
+    { path: "/products", priority: 0.85 },
+    { path: "/gallery", priority: 0.85 },
+    { path: "/reviews", priority: 0.85 },
+    { path: "/about", priority: 0.8 },
+    { path: "/contact", priority: 0.85 },
+    { path: "/salons/battarahalli", priority: 0.85 },
+    { path: "/salons/tc-palya", priority: 0.85 },
+  ];
+
+  return coreRoutes.map((entry) => ({
+    url: `${baseUrl}${entry.path}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: entry.priority,
   }));
-
-  const categoryRoutes = siteConfig.categories.map((category) => ({
-    url: `${baseUrl}/services/${category.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.85,
-  }));
-
-  return [...routes, ...categoryRoutes];
 }

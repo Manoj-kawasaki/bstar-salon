@@ -1,23 +1,23 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import ReviewAssistant from "@/components/ReviewAssistant";
 
 export const metadata: Metadata = {
-  title: "Review B★Star Unisex Salon | Share Your Authentic Experience",
+  title: "Share Your Visit Feedback | B★STAR Unisex Salon Battarahalli",
   description:
-    "Share your genuine feedback for B★Star Unisex Salon, Battarahalli, Bengaluru. Craft your review in seconds and publish directly on Google.",
+    "Share your genuine feedback for B★STAR Unisex Salon at Stylo Plaza Building, TC Palya Main Road, Battarahalli, Bengaluru.",
   alternates: {
-    canonical: "/review",
+    canonical: "https://bstarsalon.com/review",
   },
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 };
 
 export default function ReviewPage() {
   return (
-    <main className="min-h-screen bg-[#1C110C] text-[#F5EDD6] pt-24 pb-16 px-2 sm:px-4 flex flex-col justify-start items-center">
+    <div className="min-h-screen bg-[#F8F5F0] text-[#202020] pt-28 pb-20 px-4 flex flex-col justify-start items-center">
       <ReviewAssistant />
-    </main>
+    </div>
   );
 }

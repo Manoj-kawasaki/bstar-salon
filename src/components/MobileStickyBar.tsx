@@ -1,31 +1,48 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Phone, MessageCircle } from 'lucide-react';
-import { siteConfig } from '@/config/site';
+import React from "react";
+import Link from "next/link";
+import { Phone, MessageCircle, Calendar, MapPin } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export default function MobileStickyBar() {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-[#1C110C]/95 backdrop-blur-xl border-t border-[#F5EDD6]/15 pb-safe shadow-[0_-8px_25px_rgba(0,0,0,0.6)]">
-      <div className="flex items-center gap-3 px-5 py-3">
-        {/* Quick Call Button with 48px minimum touch target */}
-        <a 
-          href={`tel:${siteConfig.phoneRaw}`}
-          className="flex items-center justify-center w-12 h-12 bg-[#2A1A12] border border-[#C5A059]/40 text-[#C5A059] active:bg-[#3D2A1E] transition-colors shrink-0 shadow-md rounded-none"
-          aria-label="Call Salon"
+    <div
+      aria-label="Quick salon actions"
+      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#F8F5F0]/95 backdrop-blur-md border-t border-[#E9E1D7] px-2 pt-2 pb-safe shadow-[0_-8px_24px_rgba(32,32,32,0.06)]"
+    >
+      <div className="grid grid-cols-4 gap-1.5">
+        <Link
+          href="/book"
+          className="flex flex-col items-center justify-center py-2 rounded-xl bg-[#202020] text-[#F8F5F0] font-semibold text-[10px] uppercase tracking-wider"
         >
-          <Phone size={19} strokeWidth={1.5} />
-        </a>
-
-        {/* Primary WhatsApp Action */}
-        <a 
+          <Calendar className="w-4 h-4 mb-0.5 text-[#C5A46D]" />
+          <span>Book</span>
+        </Link>
+        <a
           href={siteConfig.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 h-12 bg-[#C5A059] active:bg-[#D4B97A] text-[#1C110C] font-sans font-bold text-xs uppercase tracking-[0.2em] shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
+          className="flex flex-col items-center justify-center py-2 rounded-xl bg-[#C5A46D] text-[#202020] font-semibold text-[10px] uppercase tracking-wider"
         >
-          <MessageCircle size={17} />
-          <span>WhatsApp Us (099029 49549)</span>
+          <MessageCircle className="w-4 h-4 mb-0.5" />
+          <span>WhatsApp</span>
+        </a>
+        <a
+          href={`tel:${siteConfig.phoneRaw}`}
+          className="flex flex-col items-center justify-center py-2 rounded-xl border border-[#E9E1D7] bg-white text-[#202020] font-medium text-[10px] uppercase tracking-wider"
+        >
+          <Phone className="w-4 h-4 mb-0.5 text-[#8E6D3B]" />
+          <span>Call</span>
+        </a>
+        <a
+          href={siteConfig.location.mapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center py-2 rounded-xl border border-[#E9E1D7] bg-white text-[#202020] font-medium text-[10px] uppercase tracking-wider"
+        >
+          <MapPin className="w-4 h-4 mb-0.5 text-[#8E6D3B]" />
+          <span>Map</span>
         </a>
       </div>
     </div>

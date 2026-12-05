@@ -1,41 +1,33 @@
-import { Playfair_Display, Montserrat, Cinzel } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
-import BookingProvider from "@/components/BookingProvider";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { siteConfig } from "@/config/site";
 
 export const viewport: Viewport = {
-  themeColor: "#1C110C",
+  themeColor: "#F8F5F0",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
 };
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-cinzel",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -43,19 +35,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   icons: {
     icon: [
-      {
-        url: "/favicon.png",
-        type: "image/png",
-        sizes: "512x512",
-      },
+      { url: "/favicon.ico", sizes: "64x64" },
+      { url: "/favicon.png", type: "image/png", sizes: "512x512" },
     ],
+    apple: [{ url: "/favicon.png", sizes: "512x512", type: "image/png" }],
   },
   title: {
-    default: "Best Salon in TC Palya, Bengaluru | B★Star Unisex Salon (4.4★ Rated)",
+    default:
+      "B★STAR Unisex Salon | Luxury Hair, Skin & Bridal Salon in Battarahalli, Bengaluru",
     template: "%s",
   },
   description:
-    "Looking for the best salon in TC Palya Main Road? Rated 4.4★ by 350+ clients since 2007, B★Star Unisex Salon offers luxury Balayage, Global Hair Color (₹5,000), Keratin, HydraFacial, O3+ Facial (₹1,356) & Bridal Makeup at Stylo Plaza, Battarahalli.",
+    "B★STAR Unisex Salon at Stylo Plaza, TC Palya Main Road, Battarahalli, Bengaluru 560036. Personalised haircuts, balayage, keratin, HydraFacial, O3+ facials, men's grooming & bridal makeup. Open daily 9 AM – 9 PM.",
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   alternates: {
@@ -69,34 +60,36 @@ export const metadata: Metadata = {
     "max-snippet": -1,
   },
   openGraph: {
-    title: "Best Salon in TC Palya, Bengaluru | B★Star Unisex Salon (4.4★ Rated)",
+    title:
+      "B★STAR Unisex Salon | Hair, Skin & Bridal Salon in Battarahalli, Bengaluru",
     description:
-      "Looking for the best salon in TC Palya Main Road? Rated 4.4★ by 350+ clients since 2007, B★Star Unisex Salon offers luxury Balayage, Global Hair Color (₹5,000), Keratin, HydraFacial, O3+ Facial (₹1,356) & Bridal Makeup at Stylo Plaza, Battarahalli.",
+      "Discover personalised hair, skin, grooming, nails, and bridal services at Stylo Plaza, TC Palya Main Road, Battarahalli, Bengaluru. Call or WhatsApp +91 99029 49549.",
     url: siteConfig.url,
-    siteName: siteConfig.shortName,
+    siteName: siteConfig.name,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${siteConfig.url}/images/bstar-logo-transparent.png`,
+        url: `${siteConfig.url}/images/bstar-og-share.jpg`,
         width: 1200,
         height: 630,
-        alt: "Best Salon in TC Palya - B★Star Unisex Salon Bengaluru",
+        alt: "B★STAR Unisex Salon — Stylo Plaza, TC Palya Main Road, Battarahalli, Bengaluru",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Salon in TC Palya, Bengaluru | B★Star Unisex Salon (4.4★ Rated)",
+    title:
+      "B★STAR Unisex Salon | Hair, Skin & Bridal Salon in Battarahalli, Bengaluru",
     description:
-      "Looking for the best salon in TC Palya Main Road? Rated 4.4★ by 350+ clients since 2007, B★Star Unisex Salon offers luxury Balayage, Global Hair Color (₹5,000), Keratin, HydraFacial, O3+ Facial (₹1,356) & Bridal Makeup at Stylo Plaza, Battarahalli.",
-    images: [`${siteConfig.url}/images/bstar-logo-transparent.png`],
+      "Personalised hair, skin, men's grooming, nails & bridal makeup at Stylo Plaza, TC Palya Main Road, Battarahalli. Open daily 9:00 AM – 9:00 PM.",
+    images: [`${siteConfig.url}/images/bstar-og-share.jpg`],
   },
   other: {
     "geo.region": "IN-KA",
-    "geo.placename": "Bengaluru, Battarahalli, TC Palya",
+    "geo.placename": "Battarahalli, Anandapura, TC Palya, Bengaluru",
     "geo.position": "13.0226386;77.6892602",
-    "ICBM": "13.0226386, 77.6892602",
+    ICBM: "13.0226386, 77.6892602",
   },
 };
 
@@ -109,63 +102,47 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": [
-          "HairSalon",
-          "BeautySalon",
-          "DaySpa",
-          "HealthAndBeautyBusiness",
-        ],
+        "@type": ["HairSalon", "BeautySalon"],
         "@id": "https://bstarsalon.com/#salon",
-        name: "B★Star Unisex Salon",
+        name: "B★STAR Unisex Salon",
         legalName: "B★STAR UNISEX SALON",
         alternateName: [
-          "B-Star Unisex Salon",
           "B★Star Unisex Salon",
-          "B-Star Unisex Saloon",
+          "B-Star Unisex Salon",
           "B Star Salon Battarahalli",
-          "B Star Unisex Salon TC Palya",
+          "B★STAR Salon TC Palya",
         ],
         url: "https://bstarsalon.com/",
         logo: {
           "@type": "ImageObject",
           "@id": "https://bstarsalon.com/#logo",
-          url: "https://bstarsalon.com/favicon.png",
-          caption: "B★STAR Unisex Salon Logo",
-          width: 512,
-          height: 512,
+          url: "https://bstarsalon.com/images/bstar-logo.png",
+          caption: "B★STAR Unisex Salon Official Logo",
+          width: 1024,
+          height: 1024,
         },
         image: [
-          "https://bstarsalon.com/images/bstar-logo-transparent.png",
-          "https://bstarsalon.com/images/bstar-hero-crop1.jpg",
-          "https://bstarsalon.com/images/bstar-salon-interior.jpg",
-          "https://bstarsalon.com/images/atelier-split-hair.jpg",
-          "https://bstarsalon.com/images/bstar-curly-brunette.jpg",
+          "https://bstarsalon.com/images/salon/hero-bstar-salon.jpg",
+          "https://bstarsalon.com/images/salon/salon-interior-real.jpg",
+          "https://bstarsalon.com/images/salon/service-colour-treatment.jpg",
+          "https://bstarsalon.com/images/salon/service-bridal-makeup.jpg",
         ],
         description:
-          "Established in 2007, B★STAR Unisex Salon is the premier luxury hair, skin, bridal and beauty care destination in Battarahalli, TC Palya Main Road, Bengaluru. Renowned for 100% transparent pricing, precision styling, Balayage, Keratin treatments, HydraFacials, and bridal makeovers.",
+          "Since 2007, B★STAR Unisex Salon has served Battarahalli, Anandapura, TC Palya Main Road, and KR Puram in Bengaluru with professional haircuts, hair colouring, highlights, balayage, keratin treatments, HydraFacial, O3+ facials, men's grooming, manicures, pedicures, and bridal makeup.",
         telephone: "+91-9902949549",
-        email: "contact@bstarsalon.com",
         priceRange: "₹₹",
         currenciesAccepted: "INR",
         paymentAccepted:
-          "Cash, UPI, Google Pay (Tez), Credit Card, Debit Card, Net Banking, NFC Mobile Payments",
+          "Cash, UPI, Google Pay, PhonePe, Credit Card, Debit Card, NFC Mobile Payments",
         foundingDate: "2007",
         hasMenu: "https://bstarsalon.com/services",
         hasMap: "https://www.google.com/maps?cid=16646599397714059580",
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.4",
-          bestRating: "5",
-          worstRating: "1",
-          ratingCount: "350",
-          reviewCount: "350",
-        },
         address: {
           "@type": "PostalAddress",
           "@id": "https://bstarsalon.com/#address",
           streetAddress:
-            "No. 140, Stylo Plaza Building, 1st Floor, Above Krishna Sagar Hotel, Next to Kanti Sweets, Anandapura Bus Stop, TC Palya Main Road",
-          addressLocality: "Battarahalli, TC Palya, KR Puram, Bengaluru",
+            "No. 140, Stylo Plaza Building, TC Palya Main Road, Above Krishna Sagar Hotel, Anandapura",
+          addressLocality: "Bengaluru",
           addressRegion: "Karnataka",
           postalCode: "560036",
           addressCountry: "IN",
@@ -193,125 +170,101 @@ export default function RootLayout({
           },
         ],
         areaServed: [
-          { "@type": "AdministrativeArea", name: "TC Palya" },
-          { "@type": "AdministrativeArea", name: "Battarahalli" },
-          { "@type": "AdministrativeArea", name: "Anandapura" },
-          { "@type": "AdministrativeArea", name: "KR Puram" },
-          { "@type": "AdministrativeArea", name: "Kalkere" },
-          { "@type": "AdministrativeArea", name: "Ramamurthy Nagar" },
-          { "@type": "AdministrativeArea", name: "Seegehalli" },
-          { "@type": "AdministrativeArea", name: "East Bengaluru" },
+          { "@type": "Place", name: "Battarahalli, Bengaluru" },
+          { "@type": "Place", name: "Anandapura, Bengaluru" },
+          { "@type": "Place", name: "TC Palya Main Road, Bengaluru" },
+          { "@type": "Place", name: "KR Puram, Bengaluru" },
         ],
         sameAs: [
           "https://www.google.com/maps?cid=16646599397714059580",
-          "https://search.google.com/local/writereview?placeid=ChIJQwX9_hQRrjsRPGH6avSZBOc",
-          "https://book.zuyyu.com/b-star-unisex-saloon",
-          "https://www.justdial.com/Bangalore/B-Star-Unisex-Saloon-Above-Krishna-Sagar-Hotel-Anandapura-TC-Palya-Main-Road/080PXX80-XX80-180424161517-D3Y7_BZDET",
+          "https://www.instagram.com/bstarsalon/",
         ],
-        makesOffer: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Balayage Hair Colouring",
-              url: "https://bstarsalon.com/services/hair",
-              description:
-                "Couture hand-painted French balayage with seamless color gradation and dual-tone foilayage.",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "B★STAR Unisex Salon Service Menu",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Women's Haircuts & Styling",
+                url: "https://bstarsalon.com/services/hair",
+              },
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice: "550",
+                priceCurrency: "INR",
+              },
             },
-            price: "5000",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Keratin Hair Smoothing Treatment",
-              url: "https://bstarsalon.com/services/hair",
-              description:
-                "Intensive protein and keratin infusion eliminating 100% frizz for 3 to 5 months.",
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Keratin Hair Treatment",
+                url: "https://bstarsalon.com/services/hair",
+              },
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice: "5000",
+                maxPrice: "6000",
+                priceCurrency: "INR",
+              },
             },
-            price: "5000",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Hair Botox Treatment",
-              url: "https://bstarsalon.com/services/hair",
-              description:
-                "Deep restorative hair botox therapy infusing hyaluronic acid, caviar oil, and amino acids.",
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "HydraFacial & O3+ Bridal Facial",
+                url: "https://bstarsalon.com/services/skin",
+              },
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                price: "4000",
+                priceCurrency: "INR",
+              },
             },
-            price: "5000",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "HydraFacial Deep Pore Infusion",
-              url: "https://bstarsalon.com/services/skin",
-              description:
-                "Medical-grade 7-step vortex vacuum exfoliation and hyaluronic acid hydration plump.",
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Men's Haircut",
+                url: "https://bstarsalon.com/services/grooming",
+              },
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                price: "200",
+                priceCurrency: "INR",
+              },
             },
-            price: "4000",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "O3+ Luxury Radiance Bridal Facial",
-              url: "https://bstarsalon.com/services/skin",
-              description:
-                "Professional O3+ deep skin oxygenating and brightening bridal glow facial.",
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Bridal Make Up, Hair Styling & Saree Draping Package",
+                url: "https://bstarsalon.com/services/bridal",
+              },
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                price: "8000",
+                priceCurrency: "INR",
+              },
             },
-            price: "1356",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Men's Precision Haircut & Styling",
-              url: "https://bstarsalon.com/services/grooming",
-              description:
-                "Precision fade haircut, executive beard styling, hot towel shave, and de-tan.",
-            },
-            price: "200",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Royal Bridal Makeup Package",
-              url: "https://bstarsalon.com/services/bridal",
-              description:
-                "Royal Muhurtham and reception HD bridal makeup with flower setting and master saree draping.",
-            },
-            price: "6000",
-            priceCurrency: "INR",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Gel Nail Extensions & Art",
-              url: "https://bstarsalon.com/services/nails",
-              description:
-                "Custom sculpted acrylic nail extensions, French tips, chrome art, and gel overlays.",
-            },
-            price: "2000",
-            priceCurrency: "INR",
-          },
-        ],
+          ],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bstarsalon.com/#website",
+        url: "https://bstarsalon.com/",
+        name: "B★STAR Unisex Salon",
+        publisher: { "@id": "https://bstarsalon.com/#salon" },
+        inLanguage: "en-IN",
       },
     ],
   };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN" data-brand-category="salon">
       <head>
         <script
           type="application/ld+json"
@@ -331,14 +284,22 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${playfair.variable} ${montserrat.variable} ${cinzel.variable} min-h-screen bg-[#1C110C] text-[#F5EDD6] font-sans antialiased flex flex-col`}
+        className={`${cormorant.variable} ${jakarta.variable} min-h-screen bg-[#F8F5F0] text-[#202020] font-sans antialiased flex flex-col`}
       >
-        <BookingProvider>
+        <SmoothScrollProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[#0A0A0A] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-[#FAF9F6]"
+          >
+            Skip to main content
+          </a>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1 pb-20 md:pb-0">
+            {children}
+          </main>
           <Footer />
           <MobileStickyBar />
-        </BookingProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

@@ -1,20 +1,63 @@
+@import "lenis/dist/lenis.css";
 @import "tailwindcss";
 
-@theme {
-  --color-cream: #F5EDD6;
-  --color-cream-light: #FAF3E3;
-  --color-cream-dark: #E8DFC8;
-  --color-chocolate: #1C110C;
-  --color-chocolate-light: #2A1A12;
-  --color-chocolate-muted: #3D2A1E;
-  --color-brown: #4A3228;
-  --color-gold: #C5A059;
-  --color-gold-light: #D4B97A;
-  --color-gold-dark: #A8833E;
+:root,
+[data-brand-category="salon"] {
+  /* Essence Salon Warm Ivory & Soft Champagne Gold Theme */
+  --background: 37 33% 96%;
+  --foreground: 0 0% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 13%;
+  --primary: 37 43% 60%;
+  --primary-foreground: 0 0% 13%;
+  --secondary: 33 29% 88%;
+  --secondary-foreground: 0 0% 15%;
+  --muted: 33 29% 88%;
+  --muted-foreground: 0 0% 35%;
+  --accent: 37 43% 60%;
+  --accent-foreground: 0 0% 13%;
+  --border: 33 22% 83%;
+  --radius: 0.75rem;
+}
 
-  --font-sans: var(--font-montserrat);
-  --font-serif: var(--font-playfair);
-  --font-display: var(--font-cinzel);
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+
+  /* Essence-Inspired Warm Ivory, Charcoal & Champagne Gold Tokens */
+  --color-ivory: #F8F5F0;
+  --color-pure: #FFFFFF;
+  --color-pearl: #EFE8DD;
+  --color-obsidian: #202020;
+  --color-noir: #2A2825;
+  --color-charcoal: #55514B;
+  --color-gold: #C5A46D;
+  --color-gold-light: #DFC69B;
+  --color-gold-deep: #8E6D3B;
+
+  /* Backward-compatible tokens for /review assistant */
+  --color-cream: #F8F5F0;
+  --color-cream-light: #FFFFFF;
+  --color-cream-dark: #E9E1D7;
+  --color-chocolate: #202020;
+  --color-chocolate-light: #2B2825;
+  --color-chocolate-muted: #3A3632;
+  --color-brown: #4E4942;
+
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-cormorant);
+  --font-display: var(--font-jakarta);
 }
 
 @layer base {
@@ -26,29 +69,31 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
-    @apply bg-chocolate text-cream font-sans antialiased;
+    background-color: #F8F5F0;
+    color: #202020;
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
     overflow-x: hidden;
     width: 100%;
     position: relative;
     touch-action: manipulation;
   }
-  
+
   ::selection {
-    @apply bg-gold text-chocolate;
+    background-color: #C5A46D;
+    color: #202020;
   }
 
-  h1, h2, h3, h4, h5, h6, .font-serif {
-    font-family: var(--font-serif), Georgia, serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
+    font-family: var(--font-cormorant), Georgia, serif;
     font-feature-settings: "liga" 1, "dlig" 1;
     letter-spacing: -0.015em;
-  }
-
-  .font-display {
-    font-family: var(--font-display), "Times New Roman", serif;
-    letter-spacing: 0.12em;
   }
 }
 
@@ -56,50 +101,121 @@
   .pb-safe {
     padding-bottom: max(0.85rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
   }
+
   .pt-safe {
     padding-top: max(1rem, env(safe-area-inset-top, 0px));
   }
 
-  .gold-gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#C5A059] via-[#E2C785] to-[#C5A059];
+  .gold-shimmer-text {
+    background: linear-gradient(120deg, #8E6D3B 0%, #C5A46D 48%, #8E6D3B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .editorial-heading {
-    letter-spacing: -0.025em;
-    line-height: 1.04;
-  }
-
-  .editorial-sub {
+  .editorial-kicker {
+    font-family: var(--font-jakarta), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
 
   .brand-star {
     display: inline-block;
-    font-size: 0.48em;
-    vertical-align: 0.18em;
-    margin: 0 0.12em;
+    font-size: 0.78em;
+    vertical-align: 0.06em;
+    margin: 0 0.05em;
     line-height: 1;
   }
 
-  .editorial-italic {
-    font-style: italic;
-    font-family: var(--font-serif), Georgia, serif;
+  .luxury-hairline {
+    border-color: #E9E1D7;
   }
 
-  /* Custom subtle scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  /* Luxury GPU-composited card & button interactions */
+  .luxury-card {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms ease,
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
-  ::-webkit-scrollbar-track {
-    background: #1C110C;
+
+  @media (hover: hover) {
+    .luxury-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px -16px rgba(32, 32, 32, 0.14);
+    }
   }
-  ::-webkit-scrollbar-thumb {
-    background: #3D2A1E;
-    border-radius: 3px;
+
+  .luxury-btn {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #C5A059;
+
+  .luxury-btn:active {
+    transform: scale(0.98);
+  }
+
+  @keyframes dropdownIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-dropdown-in {
+    animation: dropdownIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes drawerIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-drawer-in {
+    animation: drawerIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes membershipFloat {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-6px) scale(1.015);
+    }
+  }
+
+  .animate-membership-float {
+    animation: membershipFloat 6s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .luxury-card,
+  .luxury-btn,
+  .animate-dropdown-in,
+  .animate-drawer-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
   }
 }

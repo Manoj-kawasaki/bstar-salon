@@ -1,63 +1,14 @@
-import { siteConfig } from "@/config/site";
+import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Calendar, MessageCircle, CheckCircle2, ArrowRight, Phone } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import FAQSection from "@/components/FAQSection";
 import BookingCTA from "@/components/BookingCTA";
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-
-const categorySeoData: Record<
-  string,
-  {
-    title: string;
-    description: string;
-    h1Title: string;
-    h1Eyebrow: string;
-  }
-> = {
-  hair: {
-    title: "Haircut, Balayage, Keratin & Botox in TC Palya, Battarahalli | B★Star Salon",
-    description:
-      "Transform your hair at B★Star on TC Palya Main Rd, Battarahalli. Expert designer haircuts, ammonia-free global color, French balayage, keratin smoothening, nanoplastia, and hair botox.",
-    h1Title: "Haircut, Balayage, Keratin & Hair Botox",
-    h1Eyebrow: "Couture Hair Artistry & Texture Reformation in TC Palya, Bengaluru",
-  },
-  skin: {
-    title: "HydraFacial, De-Tan & Bridal Glow in TC Palya, Battarahalli | B★Star Salon",
-    description:
-      "Revitalize your skin at B★Star on TC Palya Main Rd, Battarahalli. Premium HydraFacial, O3+ bridal glow facials, ultrasonic de-tan packs, and pore purification.",
-    h1Title: "HydraFacial, De-Tan & Bridal Glow Facials",
-    h1Eyebrow: "Advanced Clinical Skin Therapies & Glow Rituals in TC Palya, Bengaluru",
-  },
-  bridal: {
-    title: "Bridal Makeup & Pre-Bridal Packages in TC Palya, Battarahalli | B★Star Salon",
-    description:
-      "Exquisite bridal makeup artistry at B★Star on TC Palya Main Rd, Battarahalli. Royal Muhurtham makeup, couture reception styling, jewel placement, and pre-bridal packages.",
-    h1Title: "Royal Bridal Makeup & Pre-Bridal Artistry",
-    h1Eyebrow: "Haute Bridal Couture & Muhurtham Elegance in TC Palya, Bengaluru",
-  },
-  grooming: {
-    title: "Men's Haircut, Taper Fade & Beard Styling in TC Palya | B★Star Salon",
-    description:
-      "Sharp men's grooming at B★Star on TC Palya Main Rd, Battarahalli. Precision scissor haircuts, modern skin fades, taper fades, beard styling, head massage, and men's de-tan.",
-    h1Title: "Men's Haircut, Taper Fade & Beard Styling",
-    h1Eyebrow: "Precision Scissor Craft & Executive Grooming in TC Palya, Bengaluru",
-  },
-  nails: {
-    title: "Gel Nails, Extensions & Spa Pedicure in TC Palya, Battarahalli | B★Star Salon",
-    description:
-      "Luxury nail studio at B★Star on TC Palya Main Rd, Battarahalli. Long-lasting gel nail extensions, bespoke nail art, chrome finishes, candle spa manicures, and pedicures.",
-    h1Title: "Gel Nail Extensions, Nail Art & Spa Pedicure",
-    h1Eyebrow: "Sculpted Gel Extensions & Therapeutic Nail Care in TC Palya, Bengaluru",
-  },
-  makeup: {
-    title: "HD Party & Occasion Makeup in TC Palya, Battarahalli | B★Star Salon",
-    description:
-      "Flawless HD occasion and party makeup at B★Star Unisex Salon, TC Palya Main Rd, Battarahalli. Camera-ready looks, engagement glam, and bespoke hair styling.",
-    h1Title: "HD Party & Occasion Glamour Makeup",
-    h1Eyebrow: "High-Definition Red Carpet & Celebration Aesthetics in TC Palya, Bengaluru",
-  },
-};
+import MotionReveal from "@/components/MotionReveal";
+import PricingTiersSection from "@/components/PricingTiersSection";
 
 export function generateStaticParams() {
   return siteConfig.categories.map((category) => ({
@@ -65,184 +16,381 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const seo = categorySeoData[resolvedParams.category];
-  const category = siteConfig.categories.find((c) => c.slug === resolvedParams.category);
-  
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category: slug } = await params;
+  const category = siteConfig.categories.find((c) => c.slug === slug);
+
   if (!category) {
-    return { title: "Not Found" };
+    return { title: "Service Not Found | B★STAR Unisex Salon" };
   }
 
-  const title = seo?.title || `${category.title} Services | B★Star Unisex Salon Battarahalli`;
-  const description =
-    seo?.description ||
-    `${category.longDesc || category.shortDesc} Book your appointment at B★Star Unisex Salon, Battarahalli, Bengaluru.`;
-
   return {
-    title,
-    description,
+    title: category.seoTitle,
+    description: category.seoDescription,
     alternates: {
-      canonical: `${siteConfig.url}/services/${category.slug}`,
+      canonical: `https://bstarsalon.com/services/${category.slug}`,
     },
     openGraph: {
-      title,
-      description,
-      url: `${siteConfig.url}/services/${category.slug}`,
+      title: category.seoTitle,
+      description: category.seoDescription,
+      url: `https://bstarsalon.com/services/${category.slug}`,
+      type: "website",
+      locale: "en_IN",
       images: [
         {
-          url: category.image.startsWith("http") ? category.image : `${siteConfig.url}${category.image}`,
+          url: `https://bstarsalon.com${category.image}`,
           width: 1200,
-          height: 630,
-          alt: `${category.title} services at best salon in TC Palya - B★Star Unisex Salon Bengaluru`,
+          height: 800,
+          alt: category.imageAlt,
         },
       ],
     },
   };
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
-  const resolvedParams = await params;
-  const category = siteConfig.categories.find((c) => c.slug === resolvedParams.category);
+export default async function CategoryServicePage({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  const { category: slug } = await params;
+  const category = siteConfig.categories.find((c) => c.slug === slug);
 
   if (!category) {
     notFound();
   }
 
-  const seo = categorySeoData[resolvedParams.category];
-  const otherCategories = siteConfig.categories.filter((c) => c.id !== category.id).slice(0, 2);
+  const matchingMenuGroups = siteConfig.priceMenuSections.filter(
+    (section) => section.categorySlug === category.slug
+  );
+  const siblingCategories = siteConfig.categories.filter((c) => c.slug !== category.slug);
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://bstarsalon.com/" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services & Price Menu",
+            item: "https://bstarsalon.com/services",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: category.title,
+            item: `https://bstarsalon.com/services/${category.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "Service",
+        name: `${category.title} at B★STAR Unisex Salon`,
+        description: category.longDesc,
+        provider: { "@id": "https://bstarsalon.com/#salon" },
+        areaServed: [
+          "Battarahalli",
+          "Anandapura",
+          "TC Palya Main Road",
+          "KR Puram",
+          "Hoodi",
+          "Ramamurthy Nagar",
+          "Bengaluru",
+        ],
+        url: `https://bstarsalon.com/services/${category.slug}`,
+      },
+    ],
+  };
 
   return (
-    <main className="min-h-screen bg-[#F2E8D0] text-[#1C110C]">
+    <div className="bg-[#F8F5F0] text-[#202020]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[75vh] w-full flex items-center justify-center py-24 px-6 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={category.image}
-            alt={`${category.title} services at B★Star Salon Battarahalli`}
-            fill
-            className="object-cover brightness-50"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F2E8D0] via-transparent to-[#1C110C]/60" />
-        </div>
-        <div className="relative z-10 text-center max-w-4xl mx-auto">
-          <span className="font-serif italic text-[#C5A059] text-base md:text-lg mb-3 block">
-            {category.number} · {seo?.h1Eyebrow || category.title}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#F5EDD6] mb-6 leading-tight drop-shadow-xl">
-            {seo?.h1Title || category.title} <br className="hidden sm:inline" />
-            <span className="italic text-[#C5A059] text-2xl sm:text-4xl block mt-2">
-              in Battarahalli, Bengaluru
+      <section className="bg-[#F8F5F0] text-[#202020] pt-32 pb-16 md:pt-40 md:pb-24 border-b border-[#E9E1D7]">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <nav aria-label="Breadcrumb" className="text-xs text-[#55514B] flex items-center gap-2">
+              <Link href="/" className="hover:text-[#8E6D3B]">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/services" className="hover:text-[#8E6D3B]">
+                Services &amp; Price Menu
+              </Link>
+              <span>/</span>
+              <span className="text-[#8E6D3B] font-semibold">{category.title}</span>
+            </nav>
+
+            <span className="editorial-kicker text-[#8E6D3B] block">
+              {category.heroEyebrow}
             </span>
-          </h1>
-          <p className="font-sans text-[#F5EDD6]/90 max-w-2xl mx-auto text-sm md:text-base leading-relaxed drop-shadow-md">
-            {category.longDesc || category.shortDesc}
-          </p>
+
+            <h1 className="font-serif text-4xl sm:text-6xl leading-[1.06]">
+              {category.heroHeadline}
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#55514B] leading-relaxed max-w-2xl">
+              {category.longDesc}
+            </p>
+
+            <div className="flex flex-wrap gap-3.5 pt-2">
+              <Link
+                href={`/book?service=${encodeURIComponent(category.title)}`}
+                className="inline-flex items-center gap-2 rounded-full bg-[#202020] hover:bg-[#33302B] text-[#F8F5F0] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+              >
+                <Calendar className="w-4 h-4 text-[#C5A46D]" />
+                <span>Book {category.navTitle}</span>
+              </Link>
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C5A46D] hover:bg-[#B89458] text-[#202020] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Salon</span>
+              </a>
+              <a
+                href={`tel:${siteConfig.phoneRaw}`}
+                className="inline-flex items-center gap-2 rounded-full border border-[#E9E1D7] bg-white hover:border-[#C5A46D] text-[#202020] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#8E6D3B]" />
+                <span>{siteConfig.phone}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="luxury-card relative aspect-[4/3.4] overflow-hidden rounded-3xl border border-[#E9E1D7] bg-white p-2 shadow-sm">
+              <div className="relative w-full h-full overflow-hidden rounded-2xl">
+                <Image
+                  src={category.image}
+                  alt={category.imageAlt}
+                  fill
+                  priority
+                  quality={95}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Services List */}
-      <section className="py-20 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="space-y-16 md:space-y-24">
-          {category.services?.map((service, index: number) => (
-            <div key={index} className="border-t border-[#1C110C]/20 pt-10 md:pt-14">
-              <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
-                {service.image && (
-                  <div className="relative w-full md:w-80 aspect-[4/3] md:aspect-[3/4] overflow-hidden bg-[#1C110C] shrink-0 shadow-xl group">
-                    <Image
-                      src={service.image}
-                      alt={`${service.name} at B★Star Unisex Salon TC Palya Battarahalli Bengaluru`}
-                      fill
-                      loading="lazy"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 768px) 100vw, 320px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C110C]/40 via-transparent to-transparent pointer-events-none" />
-                  </div>
-                )}
+      {/* Category Quick-Switcher Bar */}
+      <nav
+        aria-label="Service Categories"
+        className="bg-white border-b border-[#E9E1D7]"
+      >
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {siteConfig.categories.map((cat) => {
+              const isCurrent = cat.slug === category.slug;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/services/${cat.slug}`}
+                  className={`rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                    isCurrent
+                      ? "bg-[#202020] border-[#202020] text-[#F8F5F0]"
+                      : "bg-[#F8F5F0] border-[#E9E1D7] text-[#202020] hover:border-[#C5A46D]"
+                  }`}
+                >
+                  {cat.navTitle}
+                </Link>
+              );
+            })}
+          </div>
+          <Link
+            href="/services-and-prices"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8E6D3B] hover:text-[#202020] transition-colors"
+          >
+            View Full Price List →
+          </Link>
+        </div>
+      </nav>
 
-                <div className="flex-1 w-full">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
-                    <h3 className="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-[#1C110C]">
+      {/* Editorial Context & 3-Step Salon Process */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#E9E1D7]">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12 space-y-12">
+          <div className="max-w-3xl">
+            <span className="editorial-kicker text-[#8E6D3B] block mb-2">
+              How We Approach {category.title}
+            </span>
+            <p className="font-serif text-2xl sm:text-3xl text-[#202020] leading-snug">
+              {category.editorialIntro}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {category.consultationProcess.map((item) => (
+              <div key={item.step} className="bg-[#F8F5F0] rounded-3xl border border-[#E9E1D7] p-6">
+                <span className="font-serif italic text-2xl text-[#8E6D3B] block mb-2">
+                  Step {item.step}
+                </span>
+                <h2 className="font-serif text-2xl text-[#202020]">{item.title}</h2>
+                <p className="text-sm text-[#55514B] mt-2 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed Treatments Breakdown */}
+      <section id="occasion-makeup" className="py-20 md:py-28">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12 space-y-16">
+          <div className="max-w-2xl">
+            <span className="editorial-kicker text-[#8E6D3B] block mb-2">
+              Curated Treatments
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#202020]">
+              {category.title} Offered at B<span className="text-[#8E6D3B]">★</span>STAR
+            </h2>
+          </div>
+
+          <MotionReveal className="space-y-10">
+            {category.services.map((service, index) => (
+              <article
+                key={service.id}
+                data-reveal-item
+                className="luxury-card group bg-white rounded-3xl border border-[#E9E1D7] hover:border-[#C5A46D] grid grid-cols-1 lg:grid-cols-12 overflow-hidden shadow-sm"
+              >
+                <div
+                  className={`lg:col-span-5 relative aspect-[4/3] lg:aspect-auto min-h-[260px] overflow-hidden ${
+                    index % 2 === 1 ? "lg:order-2" : ""
+                  }`}
+                >
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    quality={95}
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E6D3B]">
+                        {service.duration ? `Approx. ${service.duration}` : category.title}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-3xl sm:text-4xl text-[#202020]">
                       {service.name}
                     </h3>
-                    {service.duration && (
-                      <span className="font-sans text-xs tracking-wider uppercase text-[#C5A059] shrink-0 font-medium">
-                        {service.duration}
-                      </span>
+
+                    <p className="text-sm sm:text-base text-[#55514B] leading-relaxed">
+                      {service.description}
+                    </p>
+
+                    {service.highlights && (
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-[#202020]">
+                        {service.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-[#8E6D3B] shrink-0 mt-0.5" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
 
-                  <p className="font-sans text-[#1C110C]/80 leading-relaxed mb-6 text-sm sm:text-base font-light">
-                    {service.description}
-                  </p>
-                  
-                  {service.benefits && service.benefits.length > 0 && (
-                    <ul className="space-y-2 mb-6">
-                      {service.benefits.map((benefit: string, i: number) => (
-                        <li key={i} className="font-sans text-xs sm:text-sm text-[#1C110C]/75 flex items-start gap-2.5">
-                          <span className="text-[#C5A059] font-bold">—</span> {benefit}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className="flex items-center justify-between pt-4 border-t border-[#1C110C]/10">
-                    <span className="font-sans text-xs uppercase tracking-widest text-[#1C110C]/70 font-semibold">
-                      {service.priceInfo || "Starts from ₹399"}
-                    </span>
-                    <a
-                      href={siteConfig.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-serif italic text-sm text-[#1C110C] hover:text-[#C5A059] border-b border-current pb-0.5 transition-colors"
+                  <div className="pt-4 border-t border-[#E9E1D7] flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/book?service=${encodeURIComponent(
+                        `${service.name} (${service.priceInfo})`
+                      )}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#202020] hover:bg-[#33302B] text-[#F8F5F0] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
                     >
-                      <span>Reserve Slot</span>
-                      <span className="font-sans not-italic text-xs">→</span>
-                    </a>
+                      <span>Book This Service</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C5A46D]" />
+                    </Link>
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </MotionReveal>
         </div>
       </section>
 
-      {/* Related Categories */}
-      {otherCategories.length > 0 && (
-        <section className="py-20 px-6 md:px-12 bg-[#1C110C] text-[#F5EDD6]">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="font-serif italic text-3xl mb-12 text-center">More to Explore</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {otherCategories.map((cat) => (
-                <Link key={cat.id} href={`/services/${cat.slug}`} className="group block relative h-[40vh] overflow-hidden">
-                  <Image
-                    src={cat.image}
-                    alt={`${cat.title} services at B★Star Unisex Salon Battarahalli Bengaluru`}
-                    fill
-                    loading="lazy"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105 brightness-50 group-hover:brightness-75"
-                  />
-                  <div className="absolute inset-0 flex flex-col justify-end p-8">
-                    <span className="font-serif italic text-[#C5A059] mb-2">{cat.number}</span>
-                    <h3 className="font-serif text-3xl">{cat.title}</h3>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Essential, Premium & Luxe Tier Comparison + Pricing Notes */}
+      <PricingTiersSection
+        categoryTitle={category.title}
+        tiers={category.pricingTiers}
+        conditions={category.pricingConditions}
+      />
 
-      {/* FAQs and CTA */}
-      <div className="bg-[#1C110C]">
-        {category.faqs && category.faqs.length > 0 && (
-          <FAQSection faqs={category.faqs} />
-        )}
-        <BookingCTA />
-      </div>
-    </main>
+      {/* Link to Full Searchable Price Menu */}
+      <section className="py-14 bg-[#EFE8DD] text-[#202020] border-t border-[#DDD4C8]">
+        <div className="max-w-[1160px] mx-auto px-6 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <span className="editorial-kicker text-[#8E6D3B] block mb-1.5">
+              Official Salon Ratecard
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl">
+              Looking for Exact {category.title} Prices?
+            </h2>
+            <p className="text-sm text-[#55514B] mt-1.5">
+              View our complete searchable Price List for all Medium, Long &amp; Member rates.
+            </p>
+          </div>
+          <Link
+            href="/services"
+            className="luxury-btn inline-flex items-center gap-2 rounded-full bg-[#202020] hover:bg-[#33302B] text-[#F8F5F0] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] shrink-0"
+          >
+            <span>Open Price List</span>
+            <ArrowRight className="w-4 h-4 text-[#C5A46D]" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Category FAQs */}
+      <FAQSection
+        faqs={category.faqs}
+        eyebrow={`${category.title} Q&A`}
+        heading={`Common Questions About ${category.title}`}
+      />
+
+      {/* Cross-Category Internal Links */}
+      <section className="py-16 bg-white border-t border-[#E9E1D7]">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
+          <h2 className="font-serif text-3xl text-[#202020] mb-6">
+            Explore Other B<span className="text-[#8E6D3B]">★</span>STAR Departments
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {siblingCategories.map((sib) => (
+              <Link
+                key={sib.slug}
+                href={`/services/${sib.slug}`}
+                className="bg-[#F8F5F0] rounded-2xl border border-[#E9E1D7] hover:border-[#C5A46D] p-5 transition-colors"
+              >
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#8E6D3B] font-semibold">
+                  Department {sib.number}
+                </span>
+                <h3 className="font-serif text-2xl text-[#202020] mt-1">{sib.title}</h3>
+                <p className="text-xs text-[#55514B] mt-1.5 line-clamp-2">{sib.shortDesc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <BookingCTA />
+    </div>
   );
 }
