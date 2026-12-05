@@ -181,17 +181,44 @@ export default function Footer() {
                   href={siteConfig.location.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#202020] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#202020] transition-colors"
                 >
-                  Google Maps Directions ↗
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 shrink-0"
+                  >
+                    <path
+                      fill="#EA4335"
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                    />
+                    <circle cx="12" cy="9" r="2.5" fill="#FFFFFF" />
+                  </svg>
+                  <span>Google Maps Directions ↗</span>
                 </a>
                 <a
                   href={siteConfig.socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#202020] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#202020] transition-colors"
                 >
-                  Instagram (@bstarsalon) ↗
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 shrink-0"
+                  >
+                    <defs>
+                      <linearGradient id="bstar-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#F58529" />
+                        <stop offset="50%" stopColor="#DD2A7B" />
+                        <stop offset="100%" stopColor="#515BD4" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#bstar-ig-grad)" />
+                    <circle cx="12" cy="12" r="4.2" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
+                    <circle cx="17.2" cy="6.8" r="1.2" fill="#FFFFFF" />
+                  </svg>
+                  <span>Instagram (@bstarsalon) ↗</span>
                 </a>
               </div>
             </div>
