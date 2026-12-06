@@ -87,7 +87,6 @@ export default function AppointmentBookingForm({
     setSubmitting(true);
 
     try {
-      // Direct POS appointment sync from booking submit handler
       fetch("https://pos.bstarsalon.com/api/v1/salon/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
