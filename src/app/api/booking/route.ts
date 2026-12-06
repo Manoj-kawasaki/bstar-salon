@@ -80,32 +80,33 @@ export async function POST(req: Request) {
 
     let confirmedByBackend = false;
 
-    // Optional live salon scheduling backend check (only confirms if live backend explicitly returns 2xx confirmation)
-    if (CLOUDZAP_API_URL) {
-      try {
-        const backendRes = await fetch(`${CLOUDZAP_API_URL}/api/v1/salon/appointments`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            customer_name: customerName,
-            customer_phone: normPhone,
-            service_name: service,
-            scheduled_date: date,
-            scheduled_time: time,
-            notes: notes ? `bstarsalon.com enquiry: ${notes}` : "bstarsalon.com enquiry",
-          }),
-        });
-        if (backendRes.ok) {
-          const data = await backendRes.json().catch(() => null);
-          if (data && data.status === "CONFIRMED") {
-            confirmedByBackend = true;
-          }
+    // Live POS salon scheduling backend (https://pos.bstarsalon.com)
+    const posBaseUrl = (CLOUDZAP_API_URL || "https://pos.bstarsalon.com").replace(/\/$/, "");
+    try {
+      const backendRes = await fetch(`${posBaseUrl}/api/v1/salon/appointments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customer_name: customerName,
+          customer_phone: normPhone,
+          service_name: service,
+          scheduled_start: `${date}T20:00:00+05:30`,
+          scheduled_date: date,
+          scheduled_time: time,
+          notes: notes ? `bstarsalon.com enquiry: ${notes}` : "bstarsalon.com enquiry",
+          source: "WEBSITE",
+        }),
+      });
+      if (backendRes.ok) {
+        const data = await backendRes.json().catch(() => null);
+        if (data && data.status === "CONFIRMED") {
+          confirmedByBackend = true;
         }
-      } catch {
-        confirmedByBackend = false;
       }
+    } catch {
+      confirmedByBackend = false;
     }
 
     // Optional owner alert if WhatsApp Cloud API env credentials are configured on server
